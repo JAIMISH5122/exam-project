@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+   body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+}
+
+
+#box {
+    width: 300px;
+    padding: 20px;
+    text-align: center;
+    margin: 100px auto;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+
+#name, #img, #price {
+    width: 90%;
+    height: 35px;
+    margin-top: 10px;
+    padding: 5px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#name:focus, #img:focus, #price:focus {
+    border-color: #0400ff;
+    outline: none;
+}
+
+#btn, #btn1 {
+    width: 70%;
+    height: 35px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+
+#btn1 {
+    background-color: #2d3c2e;
+}
+
+#btn {
+    background-color: #213e5b;
+}
+
+</style>
+
+<body>
+    <div id="box">
+        <h2>Add product</h2>
+
+        <form action="">
+            <input type="text" id="name" placeholder="enter prodcut name"><br>
+            <input type="text" id="img" placeholder="enter image url"><br>
+            <input type="text" id="price" placeholder="enter price"><br>
+            <input type="submit" id="btn1">
+            <button type="button" id="btn">show products</button>
+        </form>
+    </div>
+    <script>
+        let data = JSON.parse(localStorage.getItem("save")) || []
+        document.querySelector("form").addEventListener("submit", (e) => {
+            e.preventDefault()
+
+            let name = document.querySelector("#name").value
+            let image = document.querySelector("#img").value
+            let price = document.querySelector("#price").value
+
+            let obj = { name, image, price }
+
+            data.push(obj)
+
+            localStorage.setItem("save", JSON.stringify(data))
+            alert("succesfully")
+        })
+
+        document.querySelector("#btn").addEventListener("click", () => {
+            window.location.href = "cartex.html"
+        })
+
+    </script>
+</body>
+
+</html>
